@@ -5,6 +5,7 @@ import {
   BookOpen,
   BookOpenText,
   Gamepad2,
+  Guitar,
   Music2,
   Play,
   MessageCircle,
@@ -21,6 +22,8 @@ import { TornBand } from "@/components/ui/TornBand";
 import { PODCAST_EPISODES, VIDEOS } from "@/content/media";
 import { CHALLENGES } from "@/content/challenges";
 import { ChallengeCard } from "@/components/community/ChallengeCard";
+import { LickCard } from "@/components/community/LickCard";
+import { LICKS } from "@/content/licks";
 import { WHATSAPP_URL } from "@/content/community";
 import { RandomArtists } from "@/components/ui/RandomArtists";
 import { Container } from "@/components/layout/Container";
@@ -167,8 +170,8 @@ export default function Home() {
                   Comunidad
                 </h2>
                 <p className="mt-3 text-ink-muted md:text-lg">
-                  Guitarristas que tocan, comparten y crean juntos: retos, collabs, manga,
-                  podcast y recursos gratis.
+                  Guitarristas que tocan, comparten y crean juntos: retos, licks, collabs,
+                  manga, podcast y recursos gratis.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -190,7 +193,7 @@ export default function Home() {
             </div>
 
             {/* Sub-page tabs: every community section with its count */}
-            <ul className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
               {[
                 {
                   href: "/comunidad/retos",
@@ -198,6 +201,7 @@ export default function Home() {
                   name: "Retos",
                   meta: `${CHALLENGES.length} ${CHALLENGES.length === 1 ? "reto" : "retos"}`,
                 },
+                { href: "/comunidad/licks", icon: Guitar, name: "Licks", meta: `${LICKS.length} licks` },
                 { href: "/comunidad/collabs", icon: Video, name: "Collabs", meta: `${VIDEOS.length} videos` },
                 {
                   href: "/comunidad/manga",
@@ -236,6 +240,21 @@ export default function Home() {
               {CHALLENGES.slice(0, 3).map((challenge) => (
                 <li key={challenge.slug} className="grid">
                   <ChallengeCard challenge={challenge} />
+                </li>
+              ))}
+            </ul>
+
+            {/* Licks: the three latest community licks */}
+            <div className="mb-4 mt-14 flex items-baseline justify-between gap-4">
+              <h3 className="text-xl font-extrabold">Licks</h3>
+              <Link href="/comunidad/licks" className="text-sm font-semibold text-brand hover:underline">
+                Ver todos
+              </Link>
+            </div>
+            <ul className="grid gap-6 md:grid-cols-3">
+              {LICKS.slice(0, 3).map((lick) => (
+                <li key={lick.number} className="grid">
+                  <LickCard lick={lick} />
                 </li>
               ))}
             </ul>

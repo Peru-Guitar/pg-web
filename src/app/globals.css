@@ -317,3 +317,32 @@ body:has(.book-reader) .reader-toolbar {
     animation: none !important;
   }
 }
+
+/* Community lick cards: a dark fretboard behind the lick, echoing the Instagram covers. */
+.lick-card {
+  background:
+    radial-gradient(ellipse at 0% 0%, #e74c3e38, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #f5b94226, transparent 55%),
+    #111111;
+}
+.lick-fretboard {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 63px, #ffffff14 63px 65px),
+    repeating-linear-gradient(180deg, transparent 0 21px, #ffffff1c 21px 22px);
+  mask-image: linear-gradient(160deg, transparent 15%, #000 85%);
+  transition: opacity 0.3s;
+}
+.lick-card:hover .lick-fretboard {
+  opacity: 0.85;
+}
+.lick-number {
+  background: linear-gradient(90deg, #e74c3e, #f39c3d 45%, #f5d142);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -10,6 +10,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ResourcesList } from "@/components/ui/ResourcesList";
 import { CommunityTabs } from "@/components/community/CommunityTabs";
 import { ChallengeCard } from "@/components/community/ChallengeCard";
+import { LickCard } from "@/components/community/LickCard";
+import { LICKS } from "@/content/licks";
 import { CollabCard } from "@/components/community/CollabCard";
 import { MangaBand } from "@/components/community/MangaBand";
 import { PodcastEpisodes } from "@/components/community/PodcastEpisodes";
@@ -44,6 +46,19 @@ export default function CommunityPage() {
         <div className="mb-16 grid gap-6 lg:grid-cols-2">
           {CHALLENGES.slice(0, 2).map((challenge) => (
             <ChallengeCard key={challenge.slug} challenge={challenge} layout="row" />
+          ))}
+        </div>
+
+        <div id="licks" className="scroll-mt-24">
+          <SectionHeader
+            title="Licks"
+            subtitle="Licks que manda la comunidad. Sácalos, grábate y etiquétanos."
+            link={{ label: `Ver los ${LICKS.length} licks`, href: "/comunidad/licks" }}
+          />
+        </div>
+        <div className="mb-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {LICKS.slice(0, 3).map((lick) => (
+            <LickCard key={lick.number} lick={lick} />
           ))}
         </div>
 

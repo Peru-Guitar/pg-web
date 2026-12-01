@@ -34,6 +34,25 @@ export interface Challenge {
 /** Newest first. */
 export const CHALLENGES: Challenge[] = [
   {
+    slug: "jump-start-intro",
+    number: 3,
+    title: "Jump Start",
+    artist: "Greg Howe",
+    section: "Solo el intro",
+    level: 3,
+    cover: "/content/retos/jump-start-intro/header.webp",
+    description:
+      "Saca el intro de Jump Start, del 0:00 al 0:31 del video: una línea funky en semicorcheas que responde con golpes de acordes secos y silencios bien cortados. Grábate en un reel y compártelo con la comunidad.",
+    youtubeId: "-fZ_TcDspwc",
+    range: { start: "0:00", end: "0:31" },
+    fretQuestUrl:
+      "https://fretquest.peruguitar.com/ejercicios/estudios/jump-start-intro/ejercicio",
+    about:
+      "Jump Start es un tema instrumental de Greg Howe, guitarrista estadounidense referente de la guitarra fusión, que mezcla rock, funk y jazz con un groove muy marcado.",
+    caption:
+      "Aquí mi participación para el reto de @peruguitar: el intro de Jump Start de Greg Howe 🎸 #PGReto3",
+  },
+  {
     slug: "trilogy-suite-opus-5-sweeps",
     number: 2,
     title: "Trilogy Suite Opus 5",

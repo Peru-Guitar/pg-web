@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 const SECTIONS = [
   { id: "retos", label: "Retos" },
+  { id: "licks", label: "Licks" },
   { id: "collabs", label: "Collabs" },
   { id: "manga", label: "Manga" },
   { id: "podcast", label: "Podcast" },
