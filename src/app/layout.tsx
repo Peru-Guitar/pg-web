@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { ClarityInit } from "@/components/layout/ClarityInit";
 
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -88,13 +89,8 @@ export default function RootLayout({
         />
         {process.env.NODE_ENV === "production" && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`} strategy="afterInteractive" />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}');`}
-            </Script>
-            <Script id="clarity" strategy="afterInteractive">
-              {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityProjectId}");`}
-            </Script>
+            <GoogleAnalytics gaId={gaMeasurementId} />
+            <ClarityInit projectId={clarityProjectId} />
           </>
         )}
       </body>
