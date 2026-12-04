@@ -133,6 +133,23 @@ const MANGA_LIST: Manga[] = [
     ],
     pageSize: { width: 941, height: 1672 },
   },
+  {
+    series: "mayinblues",
+    slug: "mayinblues_7",
+    title: "El Messi del Blues",
+    volume: 7,
+    description:
+      "MayinBlues jura que pudo ser futbolista profesional. Goles desde media cancha, un título en la Av. Tomás Valle y ofertas de Europa: la corta pero gloriosa carrera de una leyenda de banca.",
+    chapters: [
+      { number: 1, title: "Nací prodigio" },
+      { number: 2, title: "La cruda realidad" },
+      { number: 3, title: "El gol de su vida" },
+      { number: 4, title: "El campeón de Tomás Valle" },
+      { number: 5, title: "Las conquistas del campeón" },
+      { number: 6, title: "El cierre de una gran carrera" },
+    ],
+    pageSize: { width: 941, height: 1672 },
+  },
 ];
 
 /** Newest first (DESC), like every other catalog on the site. */
