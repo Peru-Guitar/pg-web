@@ -1,13 +1,17 @@
 interface YouTubePlayerProps {
   id: string;
+  /** Vertical 9:16 player for YouTube Shorts. */
+  vertical?: boolean;
 }
 
-export const YouTubePlayer = ({ id }: YouTubePlayerProps) => {
+export const YouTubePlayer = ({ id, vertical = false }: YouTubePlayerProps) => {
   if (!id) return null;
 
   return (
-    <div className="my-8 overflow-hidden rounded-2xl border border-white/5 bg-zinc-900 shadow-2xl">
-      <div className="aspect-video w-full">
+    <div
+      className={`my-8 overflow-hidden ${vertical ? "mx-auto max-w-sm " : ""} rounded-2xl border border-white/5 bg-zinc-900 shadow-2xl`}
+    >
+      <div className={`${vertical ? "aspect-[9/16]" : "aspect-video"} w-full`}>
         <iframe
           title="Reproductor de video de YouTube"
           loading="lazy"
