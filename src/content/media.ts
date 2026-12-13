@@ -14,6 +14,12 @@ export interface PodcastEpisode {
 /** Community collabs on YouTube, newest first. */
 export const VIDEOS: Video[] = [
   {
+    id: "dqbv21jnIH8",
+    title: "Christmas Guitar Collab 2026",
+    description:
+      "Collab navideño 2026 con 10 guitarristas peruanos de la comunidad.",
+  },
+  {
     id: "pFijQ76xhXw",
     title: "Hard Rock Collab",
     description:
