@@ -2,14 +2,14 @@
 // `date` is the release day (YYYY-MM-DD): the page groups versions released the same day.
 export const changelog: { version: string; date: string; notes: string[] }[] = [
   {
-    version: "0.8.1",
+    version: "0.7.3",
     date: "2026-12-24",
     notes: [
       "Nuevo artículo: Canciones navideñas en guitarra eléctrica que deberías escuchar",
     ],
   },
   {
-    version: "0.8.0",
+    version: "0.7.2",
     date: "2026-12-13",
     notes: ["Nuevo collab: Christmas Guitar Collab 2026."],
   },
