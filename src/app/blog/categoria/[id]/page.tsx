@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
@@ -32,10 +33,18 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   return (
-    <Container className="py-16">
-      <h1 className="text-4xl font-extrabold">{category.name}</h1>
-      <p className="mb-8 mt-2 text-ink-muted">{category.description}</p>
-      <PostGrid posts={getPostsByCategory(id)} activeCategory={id} />
-    </Container>
+    <>
+      <Hero
+        title={<>{category.name}</>}
+        description={
+          <>
+            {category.description}
+          </>
+        }
+      />
+      <Container className="py-16">
+        <PostGrid posts={getPostsByCategory(id)} activeCategory={id} />
+      </Container>
+    </>
   );
 }

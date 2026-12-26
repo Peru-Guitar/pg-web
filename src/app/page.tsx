@@ -36,7 +36,7 @@ export default function Home() {
     <>
       <section className="home-hero relative isolate overflow-hidden bg-night text-on-night">
         <img
-          src="/content/artistas/hero-christmas.webp"
+          src="/content/artistas/hero.webp"
           alt=""
           aria-hidden="true"
           width={1600}

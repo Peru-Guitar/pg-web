@@ -34,14 +34,9 @@ const NavLink = ({
   );
 };
 
-/** Pages that open with a full banner: the navbar floats over it. */
+/** Every page opens with a banner and the navbar floats over it, except the book reader. */
 const hasBanner = (pathname: string) =>
-  pathname === "/" ||
-  pathname === "/acerca-de-nosotros" ||
-  pathname.startsWith("/artistas") ||
-  pathname.startsWith("/tienda") ||
-  pathname.startsWith("/comunidad/manga") ||
-  /^\/blog\/(?!categoria\/)[^/]+$/.test(pathname);
+  !pathname.startsWith("/comunidad/recursos/no-mas-arpegios-aburridos");
 
 export const Navbar = () => {
   const menu = useRef<HTMLDetailsElement>(null);

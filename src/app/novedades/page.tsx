@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/layout/Container";
 import { changelog } from "@/content/changelog";
@@ -30,41 +31,49 @@ export default function ChangelogPage() {
   }
 
   return (
-    <Container narrow className="py-16">
-      <h1 className="mb-2 text-4xl font-extrabold">Novedades</h1>
-      <p className="mb-12 text-ink-muted">Lo nuevo en cada versión.</p>
+    <>
+      <Hero
+        title="Novedades"
+        description={
+          <>
+            Lo nuevo en cada versión.
+          </>
+        }
+        narrow
+      />
+      <Container narrow className="py-16">
+        <div className="flex flex-col gap-4">
+          {[...series].map(([name, entries], i) => (
+            <details key={name} open={i === 0} className="group rounded-card border border-line bg-surface">
+              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 p-5 [&::-webkit-details-marker]:hidden">
+                <span aria-hidden className="text-brand transition-transform group-open:rotate-90">
+                  ▸
+                </span>
+                <h2 className="font-mono text-lg font-bold">v{name}</h2>
+                <span className="text-sm text-ink-muted">
+                  {dateRange(entries[entries.length - 1].date, entries[0].date)}
+                </span>
+                <span className="ml-auto text-sm text-ink-muted">
+                  {entries.length === 1 ? "1 versión" : `${entries.length} versiones`}
+                </span>
+              </summary>
 
-      <div className="flex flex-col gap-4">
-        {[...series].map(([name, entries], i) => (
-          <details key={name} open={i === 0} className="group rounded-card border border-line bg-surface">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 p-5 [&::-webkit-details-marker]:hidden">
-              <span aria-hidden className="text-brand transition-transform group-open:rotate-90">
-                ▸
-              </span>
-              <h2 className="font-mono text-lg font-bold">v{name}</h2>
-              <span className="text-sm text-ink-muted">
-                {dateRange(entries[entries.length - 1].date, entries[0].date)}
-              </span>
-              <span className="ml-auto text-sm text-ink-muted">
-                {entries.length === 1 ? "1 versión" : `${entries.length} versiones`}
-              </span>
-            </summary>
-
-            <ul className="border-t border-line px-5">
-              {entries.map(({ version, notes }) => (
-                <li key={version} className="flex gap-4 border-b border-line py-3 last:border-b-0">
-                  <span className="w-14 shrink-0 pt-0.5 font-mono text-xs text-brand">{version}</span>
-                  <ul className="flex flex-col gap-1">
-                    {notes.map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
-      </div>
-    </Container>
+              <ul className="border-t border-line px-5">
+                {entries.map(({ version, notes }) => (
+                  <li key={version} className="flex gap-4 border-b border-line py-3 last:border-b-0">
+                    <span className="w-14 shrink-0 pt-0.5 font-mono text-xs text-brand">{version}</span>
+                    <ul className="flex flex-col gap-1">
+                      {notes.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </Container>
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { ArrowRight, MessageCircle, Users } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { CHALLENGES } from "@/content/challenges";
@@ -27,13 +28,12 @@ export const metadata = pageMetadata({
 export default function CommunityPage() {
   return (
     <>
-      <Container className="pt-16">
-        <h1 className="mb-2 text-4xl font-extrabold">Comunidad</h1>
-        <p className="mb-6 max-w-2xl text-ink-muted">
-          Guitarristas que tocan, comparten y crean juntos. Súmate al reto del
-          mes, entra al grupo y mira lo que hemos grabado juntos.
-        </p>
+      <Hero
+        title="Comunidad"
+        description="Guitarristas que tocan, comparten y crean juntos. Súmate al reto del mes, entra al grupo y mira lo que hemos grabado juntos."
+      />
 
+      <Container className="pt-16">
         <CommunityTabs />
 
         <div id="retos" className="scroll-mt-24">

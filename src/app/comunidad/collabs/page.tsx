@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { VIDEOS } from "@/content/media";
 import { youtubeUrl } from "@/content/settings.json";
 import { Container } from "@/components/layout/Container";
@@ -15,25 +16,30 @@ export const metadata = pageMetadata({
 
 export default function CollabsPage() {
   return (
-    <Container className="py-16">
-      <CommunityBackLink />
-      <h1 className="mb-2 text-4xl font-extrabold">Collabs</h1>
-      <p className="mb-12 max-w-2xl text-ink-muted">
-        Videos hechos entre miembros de la comunidad: cada uno graba su parte
-        desde casa y la juntamos en un solo tema.
-      </p>
+    <>
+      <Hero
+        eyebrow={<CommunityBackLink className="!mb-0 normal-case tracking-normal !text-on-night-muted" />}
+        title="Collabs"
+        description={
+          <>
+            Videos hechos entre miembros de la comunidad: cada uno graba su parte
+            desde casa y la juntamos en un solo tema.
+          </>
+        }
+      />
+      <Container className="py-16">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {VIDEOS.map((video) => (
+            <CollabCard key={video.id} video={video} />
+          ))}
+        </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {VIDEOS.map((video) => (
-          <CollabCard key={video.id} video={video} />
-        ))}
-      </div>
-
-      <div className="mt-12">
-        <Button href={youtubeUrl} external>
-          Ver canal de YouTube
-        </Button>
-      </div>
-    </Container>
+        <div className="mt-12">
+          <Button href={youtubeUrl} external>
+            Ver canal de YouTube
+          </Button>
+        </div>
+      </Container>
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { Container } from "@/components/layout/Container";
 import { CommunityBackLink } from "@/components/community/CommunityTabs";
 import { PodcastEpisodes } from "@/components/community/PodcastEpisodes";
@@ -12,13 +13,19 @@ export const metadata = pageMetadata({
 
 export default function PodcastPage() {
   return (
-    <Container className="py-16">
-      <CommunityBackLink />
-      <h1 className="mb-2 text-4xl font-extrabold">Podcast</h1>
-      <p className="mb-12 max-w-2xl text-ink-muted">
-        Conversaciones entre guitarristas que grabamos en su momento.
-      </p>
-      <PodcastEpisodes />
-    </Container>
+    <>
+      <Hero
+        eyebrow={<CommunityBackLink className="!mb-0 normal-case tracking-normal !text-on-night-muted" />}
+        title="Podcast"
+        description={
+          <>
+            Conversaciones entre guitarristas que grabamos en su momento.
+          </>
+        }
+      />
+      <Container className="py-16">
+        <PodcastEpisodes />
+      </Container>
+    </>
   );
 }

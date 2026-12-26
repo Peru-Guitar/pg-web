@@ -1,6 +1,6 @@
 import { ArrowRight, Music } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { ARTISTS_FORM_URL } from "@/content/artists";
+import Link from "next/link";
 import { TornBand } from "@/components/ui/TornBand";
 
 /** Full-width diagonal band with torn-paper edges inviting guitarists to apply to Artistas PG. */
@@ -29,17 +29,15 @@ export const ArtistJoin = () => (
             ¿Eres guitarrista? Queremos conocerte.
           </h2>
           <p className="mt-3 text-on-night-muted md:text-lg">
-            Llena el formulario y cuéntanos sobre tu música para aparecer en Artistas PG.
+            Envíanos un correo y cuéntanos sobre tu música para aparecer en Artistas PG.
           </p>
         </div>
-        <a
-          href={ARTISTS_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/artistas/postular"
           className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-pill bg-brand px-6 py-3 font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 md:self-auto"
         >
           Postular <ArrowRight size={18} />
-        </a>
+        </Link>
       </Container>
     </TornBand>
   </section>

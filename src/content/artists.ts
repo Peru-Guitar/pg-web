@@ -6,9 +6,6 @@ export type ArtistSocial =
   | "facebook"
   | "website";
 
-/** Google Form to apply to Artistas PG. */
-export const ARTISTS_FORM_URL = "https://forms.gle/jndRQNKtH4mt61ZM7";
-
 export const ARTISTS_HERO = "/content/artistas/hero.webp";
 
 export interface Artist {

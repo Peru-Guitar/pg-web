@@ -5,7 +5,7 @@ interface HeroProps {
   eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
-  /** Optional background image (path under /public). */
+  /** Background image (path under /public). Defaults to the site cover. */
   image?: string;
   /** Extra content below the description (buttons, meta). */
   children?: ReactNode;
@@ -18,15 +18,15 @@ export const Hero = ({
   eyebrow,
   title,
   description,
-  image,
+  image = "/content/artistas/hero.webp",
   children,
   narrow = false,
 }: HeroProps) => (
   <section
     className="relative bg-night bg-cover bg-center text-on-night"
-    style={image ? { backgroundImage: `url(${image})` } : undefined}
+    style={{ backgroundImage: `url(${image})` }}
   >
-    {image && <div className="absolute inset-0 bg-night/75" />}
+    <div className="absolute inset-0 bg-night/75" />
 
     <Container narrow={narrow} className="relative pb-20 pt-36 md:pb-28 md:pt-44">
       {eyebrow && (

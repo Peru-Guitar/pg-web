@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/blog`, lastModified: new Date() },
     { url: `${SITE_URL}/comunidad`, lastModified: new Date() },
     { url: `${SITE_URL}/artistas`, lastModified: new Date() },
+    { url: `${SITE_URL}/artistas/postular` },
     ...ARTISTS.map(({ slug }) => ({ url: `${SITE_URL}/artistas/${slug}` })),
     ...MANGAS.map(({ slug }) => ({ url: `${SITE_URL}/comunidad/manga/${slug}` })),
     ...["retos", "licks", "collabs", "manga", "podcast", "recursos"].map((section) => ({

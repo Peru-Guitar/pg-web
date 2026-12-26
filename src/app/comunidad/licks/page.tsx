@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { LICKS } from "@/content/licks";
 import { instagramUrl } from "@/content/settings.json";
 import { Container } from "@/components/layout/Container";
@@ -15,27 +16,32 @@ export const metadata = pageMetadata({
 
 export default function LicksPage() {
   return (
-    <Container className="py-16">
-      <CommunityBackLink />
-      <h1 className="mb-2 text-4xl font-extrabold">Licks de la comunidad</h1>
-      <p className="mb-12 max-w-2xl text-ink-muted">
-        Cada lick lo manda un guitarrista de la comunidad. Sácalo, grábate
-        tocándolo y etiqueta a @peruguitar para compartirlo en nuestras
-        historias. ¿Tienes un lick propio? Mándanoslo y lo publicamos para que
-        todos lo practiquen.
-      </p>
+    <>
+      <Hero
+        eyebrow={<CommunityBackLink className="!mb-0 normal-case tracking-normal !text-on-night-muted" />}
+        title="Licks de la comunidad"
+        description={
+          <>
+            Cada lick lo manda un guitarrista de la comunidad. Sácalo, grábate
+            tocándolo y etiqueta a @peruguitar para compartirlo en nuestras
+            historias. ¿Tienes un lick propio? Mándanoslo y lo publicamos para que
+            todos lo practiquen.
+          </>
+        }
+      />
+      <Container className="py-16">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {LICKS.map((lick) => (
+            <LickCard key={lick.number} lick={lick} />
+          ))}
+        </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {LICKS.map((lick) => (
-          <LickCard key={lick.number} lick={lick} />
-        ))}
-      </div>
-
-      <div className="mt-12">
-        <Button href={instagramUrl} external>
-          Seguir a Peru Guitar en Instagram
-        </Button>
-      </div>
-    </Container>
+        <div className="mt-12">
+          <Button href={instagramUrl} external>
+            Seguir a Peru Guitar en Instagram
+          </Button>
+        </div>
+      </Container>
+    </>
   );
 }

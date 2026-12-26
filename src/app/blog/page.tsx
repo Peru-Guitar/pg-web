@@ -1,3 +1,4 @@
+import { Hero } from "@/components/layout/Hero";
 import { pageMetadata } from "@/lib/metadata";
 import { POSTS } from "@/content";
 import { PostGrid } from "@/components/ui/PostGrid";
@@ -11,18 +12,20 @@ export const metadata = pageMetadata({
 
 export default function BlogPage() {
   return (
-    <Container className="py-16">
-      <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-brand">
-        El lado musical de las ideas
-      </p>
-      <h1 className="mb-4 text-4xl font-extrabold tracking-tight sm:text-6xl">
-        El blog de Peru Guitar.
-      </h1>
-      <p className="mb-10 max-w-xl text-lg text-ink-muted">
-        Técnica, reflexiones y experiencias para seguir creciendo como
-        guitarrista.
-      </p>
-      <PostGrid posts={POSTS} />
-    </Container>
+    <>
+      <Hero
+        eyebrow="El lado musical de las ideas"
+        title="El blog de Peru Guitar."
+        description={
+          <>
+            Técnica, reflexiones y experiencias para seguir creciendo como
+            guitarrista.
+          </>
+        }
+      />
+      <Container className="py-16">
+        <PostGrid posts={POSTS} />
+      </Container>
+    </>
   );
 }
