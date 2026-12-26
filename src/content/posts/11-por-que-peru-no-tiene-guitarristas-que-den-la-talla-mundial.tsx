@@ -195,7 +195,7 @@ export const porQuePeruNoTieneGuitarristasQueDenLaTallaMundial: Post = {
         vale la pena escucharla.
       </p>
       <p>
-        El próximo proyecto puede fijar un objetivo verificable, como
+        El próximo proyecto puede fijar un objetivo verificable, como{" "}
         <strong>una colaboración terminada, una grabación mejor preparada o
         una fecha que deje condiciones para hacer la siguiente</strong>.
         Definir responsables, plazos y recursos permite convertir el apoyo a

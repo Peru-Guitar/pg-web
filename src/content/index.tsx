@@ -21,6 +21,7 @@ import { tiposDeDistorsion } from "./posts/20-tipos-de-distorsion";
 import { tePasanLaGuitarraYTeQuedasEnBlanco } from "./posts/21-te-pasan-la-guitarra-y-te-quedas-en-blanco";
 import { teSientesEstancadoEnLaGuitarra } from "./posts/22-te-sientes-estancado-en-la-guitarra";
 import { cancionesNavidenasEnGuitarraElectrica } from "./posts/23-canciones-navidenas-en-guitarra-electrica";
+import { porQueSientesQueImprovisasMal } from "./posts/24-por-que-sientes-que-improvisas-mal-en-la-guitarra";
 
 export const POSTS: Post[] = [
   pentatonicFusionLick01,
@@ -44,4 +45,5 @@ export const POSTS: Post[] = [
   tePasanLaGuitarraYTeQuedasEnBlanco,
   teSientesEstancadoEnLaGuitarra,
   cancionesNavidenasEnGuitarraElectrica,
+  porQueSientesQueImprovisasMal,
 ].sort((a, b) => b.date.getTime() - a.date.getTime());

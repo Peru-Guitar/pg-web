@@ -43,7 +43,7 @@ export const porQueNoMejoramos: Post = {
 
       <h2>2. Practicar sin un objetivo concreto</h2>
       <p>
-        Querer tocar mejor es demasiado amplio para orientar una sesión.
+        Querer tocar mejor es demasiado amplio para orientar una sesión.{" "}
         <strong>Un objetivo concreto permite decidir qué practicar y cómo
         evaluar el resultado.</strong> Puede ser sostener un patrón rítmico
         durante una estrofa o ejecutar una frase con notas claras a un tempo
