@@ -31,7 +31,6 @@ const columns = [
 export const Footer = () => (
   <footer className="community-footer relative isolate mt-10 overflow-hidden bg-night text-on-night-muted">
     <div className="community-footer-art pointer-events-none absolute inset-x-0 top-0 -z-10" aria-hidden="true" />
-    <div className="hero-snow -z-10" aria-hidden="true" />
     <Container className="relative pb-10 pt-10 md:pb-14 md:pt-14">
       <CommunitySupport />
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
